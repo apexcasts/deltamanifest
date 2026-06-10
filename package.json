@@ -1,7 +1,7 @@
 {
   "name": "deltamanifest",
   "description": "Generate a package.xml manifest of components changed in a target org within the last N hours.",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "author": "Louis Fico",
   "license": "MIT",
   "type": "module",
@@ -10,7 +10,7 @@
     "url": "https://github.com/apexcasts/deltamanifest.git",
     "directory": "deltamanifest"
   },
-  "homepage": "https://github.com/apexcasts/deltamanifest/tree/main/deltamanifest#readme",
+  "homepage": "https://github.com/apexcasts/deltamanifest#readme",
   "bugs": {
     "url": "https://github.com/apexcasts/deltamanifest/issues"
   },
