@@ -1,0 +1,88 @@
+{
+  "name": "deltamanifest",
+  "description": "Generate a package.xml manifest of components changed in a target org within the last N hours.",
+  "version": "0.1.1",
+  "author": "Louis Fico",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/apexcasts/deltamanifest.git",
+    "directory": "deltamanifest"
+  },
+  "homepage": "https://github.com/apexcasts/deltamanifest/tree/main/deltamanifest#readme",
+  "bugs": {
+    "url": "https://github.com/apexcasts/deltamanifest/issues"
+  },
+  "bin": {
+    "deltamanifest": "./bin/run.js"
+  },
+  "main": "lib/index.js",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "files": [
+    "/bin",
+    "/lib",
+    "/messages",
+    "/oclif.manifest.json"
+  ],
+  "dependencies": {
+    "@oclif/core": "^4",
+    "@salesforce/core": "^8",
+    "@salesforce/kit": "^3",
+    "@salesforce/sf-plugins-core": "^12"
+  },
+  "devDependencies": {
+    "@oclif/plugin-help": "^6",
+    "@salesforce/cli-plugins-testkit": "^5",
+    "@types/chai": "^4",
+    "@types/mocha": "^10",
+    "@types/node": "^18",
+    "chai": "^4",
+    "mocha": "^10",
+    "nock": "^13",
+    "oclif": "^4",
+    "tsx": "^4",
+    "typescript": "^5"
+  },
+  "scripts": {
+    "build": "tsc -b",
+    "clean": "rm -rf lib oclif.manifest.json",
+    "lint": "tsc --noEmit",
+    "postpack": "rm -f oclif.manifest.json",
+    "prepack": "tsc -b && oclif manifest",
+    "test": "mocha \"test/**/*.test.ts\"",
+    "test:nut": "mocha \"test/**/*.nut.ts\" --timeout 600000"
+  },
+  "oclif": {
+    "bin": "sf",
+    "binAliases": [
+      "sf"
+    ],
+    "commands": "./lib/commands",
+    "topicSeparator": " ",
+    "topics": {
+      "deltamanifest": {
+        "description": "Generate package.xml manifests from recent changes in a target org."
+      }
+    },
+    "flexibleTaxonomy": true,
+    "devPlugins": [
+      "@oclif/plugin-help"
+    ]
+  },
+  "keywords": [
+    "sf-plugin",
+    "salesforce",
+    "manifest",
+    "package.xml",
+    "metadata",
+    "delta",
+    "sfdx",
+    "sf"
+  ],
+  "allowScripts": {
+    "esbuild@0.28.0": true
+  }
+}
